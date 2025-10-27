@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финансовый Трекер</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Мой Финансовый Трекер</h1>
+            <p class="subtitle">Отслеживание доходов, расходов и капитала по месяцам</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="input">Ввод данных</button>
+            <button class="tab-btn" data-tab="overview">Обзор</button>
+            <button class="tab-btn" data-tab="charts">Графики</button>
+        </nav>
+
+        <!-- Вкладка ввода данных -->
+        <div id="input" class="tab-content active">
+            <div class="month-selector">
+                <label for="monthInput">Выберите месяц:</label>
+                <input type="month" id="monthInput">
+                <button id="loadMonth" class="btn btn-primary">Загрузить/Создать</button>
+            </div>
+
+            <div id="dataEntry" class="data-entry hidden">
+                <h2>Данные за <span id="currentMonth"></span></h2>
+                
+                <div class="section">
+                    <h3>💰 Доходы</h3>
+                    <div id="incomeList" class="item-list"></div>
+                    <button id="addIncome" class="btn btn-secondary">+ Добавить доход</button>
+                    <div class="total">Итого доходов: <span id="totalIncome">0</span> ₽</div>
+                </div>
+
+                <div class="section">
+                    <h3>💸 Расходы</h3>
+                    <div id="expenseList" class="item-list"></div>
+                    <button id="addExpense" class="btn btn-secondary">+ Добавить расход</button>
+                    <div class="total">Итого расходов: <span id="totalExpense">0</span> ₽</div>
+                </div>
+
+                <div class="section">
+                    <h3>💎 Капитал</h3>
+                    <div class="capital-grid">
+                        <div class="capital-item">
+                            <label>Финансовая подушка (₽):</label>
+                            <input type="number" id="capitalCushion" step="0.01">
+                        </div>
+                        <div class="capital-item">
+                            <label>Инвестиции (₽):</label>
+                            <input type="number" id="capitalInvestments" step="0.01">
+                        </div>
+                        <div class="capital-item">
+                            <label>На банковских счетах (₽):</label>
+                            <input type="number" id="capitalBank" step="0.01">
+                        </div>
+                    </div>
+                    <div class="total">Общий капитал: <span id="totalCapital">0</span> ₽</div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="saveData" class="btn btn-success">💾 Сохранить</button>
+                    <button id="deleteMonth" class="btn btn-danger">🗑️ Удалить месяц</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Вкладка обзора -->
+        <div id="overview" class="tab-content">
+            <div class="overview-header">
+                <h2>Обзор всех месяцев</h2>
+                <div class="export-buttons">
+                    <button id="exportCSV" class="btn btn-secondary">📥 Экспорт CSV</button>
+                    <button id="importCSV" class="btn btn-secondary">📤 Импорт CSV</button>
+                    <input type="file" id="fileInput" accept=".csv" style="display: none;">
+                </div>
+            </div>
+            <div id="overviewTable"></div>
+        </div>
+
+        <!-- Вкладка графиков -->
+        <div id="charts" class="tab-content">
+            <h2>Графики и аналитика</h2>
+            <div class="charts-container">
+                <div class="chart-section">
+                    <h3>Динамика доходов и расходов</h3>
+                    <canvas id="incomeExpenseChart"></canvas>
+                </div>
+                <div class="chart-section">
+                    <h3>Рост капитала</h3>
+                    <canvas id="capitalChart"></canvas>
+                </div>
+                <div class="chart-section">
+                    <h3>Баланс (доходы - расходы)</h3>
+                    <canvas id="balanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
